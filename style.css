@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, #fff1f4, #fbeaea);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.hint {
+  margin-bottom: 22px;
+  font-size: 17px;
+  color: #8c5a67;
+  letter-spacing: 0.5px;
+}
+
+.envelope {
+  width: 280px;
+  height: 190px;
+  position: relative;
+  background: #f4b6c2;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 14px 35px rgba(0,0,0,0.15);
+  perspective: 900px;
+}
+
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #f7c6d0;
+  transform-origin: top;
+  transition: transform 1.2s ease;
+  border-radius: 6px;
+}
+
+.letter {
+  position: absolute;
+  bottom: 25px;
+  width: 100%;
+  text-align: center;
+  font-size: 42px;
+  opacity: 0;
+  transition: all 1.1s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  opacity: 1;
+  transform: translateY(-75px);
+}
